@@ -1,0 +1,34 @@
+# Windows 11 / Docker Desktop override. Used by windows/install.ps1:
+#   docker compose -f ..\docker-compose\compose.yaml -f compose.windows.yaml up -d
+#
+# The *arr apps and Jellyfin keep SQLite databases in /config. SQLite on a
+# Windows-folder bind mount locks and corrupts under Docker Desktop, so their
+# /config lives in Docker named volumes (inside WSL2) instead. Media stays on
+# the Windows drive (DATA_ROOT) so you can see and back it up from Explorer.
+services:
+  transmission:
+    volumes:
+      - transmission-config:/config
+  jellyfin:
+    volumes:
+      - jellyfin-config:/config
+  sonarr:
+    volumes:
+      - sonarr-config:/config
+  radarr:
+    volumes:
+      - radarr-config:/config
+  prowlarr:
+    volumes:
+      - prowlarr-config:/config
+  seerr:
+    volumes:
+      - seerr-config:/app/config
+
+volumes:
+  transmission-config:
+  jellyfin-config:
+  sonarr-config:
+  radarr-config:
+  prowlarr-config:
+  seerr-config:

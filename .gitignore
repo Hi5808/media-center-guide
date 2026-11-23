@@ -9,3 +9,8 @@ docker-compose/config/
 # Any real config pulled from a live box (keep only the *-examples)
 config-live/
 **/config.xml
+
+# Windows install (generated, contains secrets)
+windows/.env
+windows/config/
+windows/autoimport.ps1
