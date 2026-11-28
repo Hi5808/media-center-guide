@@ -65,13 +65,9 @@ dashboard** for everything.
 
 ### Stream
 
-Search in Seerr and play the torrent while it arrives. The file is temporary.
-**Keep** copies it into the Jellyfin library before that temp file is deleted.
-Transmission is not part of this path. Chapters:
+The stream path is a separate repository, checked out in [`stream/`](stream/).
+It is not part of the download-only chapters.
 
-1. [TorrServer](docs/stream/01-torrserver.md)
-2. [One door (Seerr → Prowlarr → TorrServer)](docs/stream/02-one-door.md)
-3. [Stream gotchas](docs/stream/03-gotchas.md)
 
 ![Dashboard](docs/img/dashboard.svg)
 
@@ -103,11 +99,6 @@ Once it's all set up, you only ever touch **two apps**:
 > **Never grab from Prowlarr's Search tab** — it has no downloader attached and will say
 > *"torrent downloader not configured."* Prowlarr runs in the background feeding indexers to
 > Radarr/Sonarr; you don't search in it. See [gotchas](docs/08-gotchas.md).
-
-> **Stream instead of a full download.** The [stream subcategory](docs/stream/README.md)
-> starts in Seerr, searches every Prowlarr indexer, and plays through TorrServer.
-> Hit **Keep** on the bridge page before TorrServer drops the temp file and the
-> finished file is written into the Jellyfin library. That is not a second download.
 
 > **Want a single Netflix-style search page?** That's **Seerr** (formerly Jellyseerr) — one
 > search box that routes requests to Radarr/Sonarr for you. **Seerr 3.5.2 works with Jellyfin

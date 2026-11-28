@@ -78,9 +78,6 @@ Then wire it into Prowlarr:
 > adding EZTV/1337x can jump a search from ~45 results to ~100 with live 720p copies (21+
 > seeders), turning a stuck download into a working one.
 
-The [stream subcategory](stream/02-one-door.md) uses this same indexer set. Its search
-hits every enabled indexer, 1337x included, and does not add a second proxy.
-
 ### API shape (if scripting)
 
 Adding an indexer over the API needs `appProfileId: 1` and `enable: true` on the schema object,

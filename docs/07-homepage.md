@@ -72,6 +72,3 @@ done in the example `services.yaml`:
 This shows library counts instead of now-playing, and doesn't 404/401. The Sonarr, Radarr,
 Prowlarr and Transmission widgets use Homepage's native types and work as-is with their API
 keys.
-
-The stream bridge is a page with a Keep button, not a stats widget. Add it as a service
-link to `http://<TAILSCALE_IP>:8765` — see [stream / one door](stream/02-one-door.md).

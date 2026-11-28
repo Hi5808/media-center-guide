@@ -41,14 +41,11 @@ docker compose up -d
 docker compose ps
 ```
 
-Want the Cloudflare solver (for 1337x/EZTV), Seerr, and TorrServer? Start with the extras profile:
+Want the Cloudflare solver (for 1337x/EZTV)? Start with the extras profile:
 
 ```bash
 docker compose --profile extras up -d
 ```
-
-TorrServer is the temp stream in [docs/stream](stream/README.md). The host script
-`scripts/stream-bridge.py` is not a container.
 
 ## The one rule that makes hardlinks work
 

@@ -134,25 +134,6 @@ services:
       - "${BIND_IP}:5055:5055"
     profiles: ["extras"]              # only starts with:  docker compose --profile extras up -d
 
-  # Temp torrent stream (docs/stream). Piece cache only — not the Jellyfin library.
-  # MatriX.152 was current upstream; the published image tag is :latest.
-  torrserver:
-    image: ghcr.io/yourok/torrserver:latest
-    container_name: torrserver
-    restart: unless-stopped
-    environment:
-      TS_PORT: "8090"
-      TS_DONTKILL: "1"
-      TS_HTTPAUTH: "0"
-      TS_CONF_PATH: /opt/ts/config
-      TS_TORR_DIR: /opt/ts/torrents
-      TZ: ${TZ}
-    volumes:
-      - ${DATA_ROOT}/torrserver:/opt/ts
-    ports:
-      - "${BIND_IP}:8090:8090"
-    profiles: ["extras"]
-
   homepage:
     <<: *common
     image: ghcr.io/gethomepage/homepage:v0.9.13
