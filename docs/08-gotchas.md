@@ -188,6 +188,12 @@ just feeds indexers to them in the background. (You *can* add a download client 
 Settings → Download Clients — if you want its Search-tab grabs to work, but it's not the normal
 flow.)
 
+## Stream (TorrServer)
+
+Play-while-downloading, Keep, and the piece-cache limits live in
+[docs/stream](stream/README.md). Don't look for them in the Transmission section.
+Transmission's `ratio-limit=0` does not apply to TorrServer.
+
 ## Firewall
 
 - Rules are bound to **`tailscale0`**. If a service is unreachable, confirm you're connecting
